@@ -47,7 +47,7 @@ weekend-planner/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/weekend-planner.git
+https://github.com/ulamelnyk/weekend-planner.git
 ```
 
 2. Navigate to the project folder:
