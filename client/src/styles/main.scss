@@ -1,0 +1,192 @@
+$bg-mint: #B8E5B8;
+$text-forest: #253D2C;
+$border-style: 1px solid $text-forest;
+$transition-speed: 0.2s;
+
+@mixin forest-interactive {
+  background-color: $bg-mint;
+  color: $text-forest;
+  border: $border-style;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity $transition-speed ease,
+              background-color $transition-speed ease,
+              color $transition-speed ease;
+
+  &:hover {
+    background-color: $text-forest;
+    color: $bg-mint;
+    opacity: 0.8;
+  }
+
+  &:active,
+  &.active {
+    background-color: $text-forest;
+    color: $bg-mint;
+    opacity: 1;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: $bg-mint;
+  color: $text-forest;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.planner-container {
+  width: 90%;
+  max-width: 1000px;
+  padding: 40px;
+  text-align: center;
+
+  h1 {
+    color: $text-forest;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .subtitle {
+    color: $text-forest;
+    margin-bottom: 35px;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+    color: $text-forest;
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+}
+
+.mood-section {
+  margin-bottom: 25px;
+
+  .mood-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .mood-btn {
+    @include forest-interactive;
+    width: 220px;
+    height: 50px;
+    padding: 12px 24px;
+  }
+}
+
+.budget-section {
+  margin-bottom: 30px;
+
+  select {
+    @include forest-interactive;
+    width: 240px;
+    height: 42px;
+    padding: 0 25px;
+    outline: none;
+    text-align: center;
+  }
+}
+
+.action-btn {
+  @include forest-interactive;
+  padding: 12px 24px;
+  margin-bottom: 30px;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.result-card {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  padding: 25px;
+  border: $border-style;
+  text-align: center;
+  color: $text-forest;
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+
+    button {
+      @include forest-interactive;
+      padding: 12px 24px;
+    }
+  }
+}
+
+.saved-list {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  border: $border-style;
+
+  .saved-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba($text-forest, 0.25);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    button {
+      @include forest-interactive;
+      padding: 4px 12px;
+      font-size: 14px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-container {
+    padding: 25px;
+  }
+
+  .mood-section .mood-btn,
+  .action-btn,
+  .budget-section select {
+    width: 100%;
+  }
+
+  .mood-section .mood-buttons {
+    flex-direction: column;
+  }
+}
