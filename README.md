@@ -1,78 +1,67 @@
-# Weekend Planner
+# Weekend Planner - Full-Stack Web Application
 
-Weekend Planner is a simple web application that helps users decide what to do during the weekend. Based on the selected mood and budget, the app generates a random activity plan.
+A modern, responsive web application that generates personalized weekend activity plans based on the user's current mood and budget, with full CRUD support for saving favorite itineraries.
 
-## Features
+## Tech Stack & Architecture
 
-- Choose your mood:
-  - Lazy
-  - Active
-  - Adventurous
-
-- Select a budget:
-  - Low
-  - Medium
-  - High
-
-- Generate a random weekend plan
-
-- View details including:
-  - Destination
-  - Activity
-  - Reward
-  - Risk
-  - Budget level
-
-- Generate a new plan anytime
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
+- **Frontend:** React (ES6+), Redux Toolkit (centralized state management & `createAsyncThunk` for async API calls)
+- **Styling:** Bootstrap 5 & Modular SASS (variables, mixins, nesting, responsive mobile-first design)
+- **Backend:** Node.js & Express.js RESTful API
+- **Testing & Code Quality:** Vitest, React Testing Library, Oxlint
+- **CI/CD:** Automated GitHub Actions pipeline (linting, unit/component tests, and production build verification on every push)
 
 ## Project Structure
 
-```
+```text
 weekend-planner/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
+├── .github/workflows/ci.yml   # Continuous Integration pipeline
+├── client/                    # React + Redux + SASS frontend
+│   ├── src/
+│   │   ├── store/             # Redux slices & async thunks
+│   │   ├── styles/            # Modular SASS architecture
+│   │   ├── tests/             # Unit & component tests
+│   │   └── App.jsx
+└── server/                    # Node.js + Express REST API
+    ├── plansData.js           # Activity dataset
+    └── server.js              # RESTful endpoints
 ```
 
-## Installation and Usage
+## REST API Endpoints
 
-1. Clone the repository:
+| Method | Endpoint | Description | Status Codes |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/plans?mood={mood}&budget={budget}` | Returns a random plan matching selected filters | `200 OK`, `404 Not Found` |
+| `GET` | `/api/plans/saved` | Retrieves all saved weekend plans | `200 OK` |
+| `POST` | `/api/plans/saved` | Saves a selected plan to favorites | `201 Created`, `400 Bad Request` |
+| `DELETE` | `/api/plans/saved/:id` | Removes a saved plan by its ID | `200 OK`, `404 Not Found` |
 
+## Installation & Local Setup
+
+### 1. Clone the repository
 ```bash
-https://github.com/ulamelnyk/weekend-planner.git
-```
-
-2. Navigate to the project folder:
-
-```bash
+git clone https://github.com/ulamelnyk/weekend-planner.git
 cd weekend-planner
 ```
 
-3. Open `index.html` in your web browser.
+### 2. Start the Backend Server (Node.js)
+```bash
+cd server
+npm install
+npm start
+```
+The REST API server will start on `http://localhost:5001`.
 
-Alternatively, you can use the VS Code Live Server extension:
+### 3. Start the Frontend Client (React)
+Open a second terminal window from the root folder:
+```bash
+cd client
+npm install
+npm run dev
+```
+The web application will be available at `http://localhost:5173`.
 
-- Open the project in VS Code
-- Right-click `index.html`
-- Select **Open with Live Server**
-
-## How It Works
-
-1. Select a mood.
-2. Choose a budget.
-3. Click **Generate Plan**.
-4. The application filters available plans and displays a random option matching your preferences.
-
-## Future Improvements
-
-- Save favorite plans
-- Add images for destinations
-- Add more activities and destinations
+### 4. Run Automated Tests
+```bash
+cd client
+npm test
+```
